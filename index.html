@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon IA</title>
+</head>
+<body>
+    <h1>Discute avec l'IA</h1>
+
+    <div id="chat"></div>
+
+    <input id="message" placeholder="Écris un message...">
+    <button onclick="envoyer()">Envoyer</button>
+
+    <script>
+        function envoyer() {
+            let texte = document.getElementById("message").value;
+            localStorage.setItem("question", texte);
+            document.getElementById("chat").innerHTML +=
+                "<p><b>Toi :</b> " + texte + "</p>";
+            document.getElementById("message").value = "";
+        }
+
+        setInterval(() => {
+            let rep = localStorage.getItem("reponse");
+            if (rep && !document.getElementById("rep")) {
+                document.getElementById("chat").innerHTML +=
+                    "<p id='rep'><b>IA :</b> " + rep + "</p>";
+            }
+        }, 500);
+    </script>
+</body>
+</html>
